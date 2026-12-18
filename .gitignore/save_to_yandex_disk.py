@@ -79,7 +79,7 @@ def main():
         json.dump(json_info, f, ensure_ascii=False, indent=4)
     print(f"\n💾 Локальный JSON-файл '{json_filename}' сохранён.")
 
-    # 5. Загружаем JSON-файл на Яндекс.Диск в ту же папку
+    
     upload_json_path = f"{folder_path}/{json_filename}"
     upload_url_req = f"https://cloud-api.yandex.net/v1/disk/resources/upload?path={quote(upload_json_path)}&overwrite=true"
     url_res = requests.get(upload_url_req, headers=headers)
@@ -95,7 +95,7 @@ def main():
     else:
         print(f"❌ Ошибка получения ссылки для загрузки JSON.")
 
-    # 6. Короткий итог — чтобы было видно, сколько из 3 картинок реально на Диске
+    
     print(f"\n🎉 Готово! Загружено картинок: {uploaded} из {num_pics}.")
     print("Проверьте папку с названием вашей группы на Яндекс.Диске.")
 
