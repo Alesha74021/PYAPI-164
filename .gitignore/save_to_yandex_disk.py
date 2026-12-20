@@ -27,11 +27,11 @@ def main():
     res = requests.put(create_folder_url, headers=headers)
 
     if res.status_code == 201:
-        print(f"Папка '{group_name}' успешно создана.")
+        print(f" Папка '{group_name}' успешно создана.")
     elif res.status_code == 409:
-        print(f"Папка '{group_name}' уже существует.")
+        print(f" Папка '{group_name}' уже существует.")
     else:
-        print(f"Ошибка создания папки: {res.status_code} {res.text}")
+        print(f" Ошибка создания папки: {res.status_code} {res.text}")
         return
 
     json_info = []
@@ -55,7 +55,7 @@ def main():
                 upload_res = requests.put(upload_href, data=img_res.content)
 
                 if upload_res.status_code == 201:
-                    print(f"Картинка {filename} загружена на Диск.")
+                    print(f" Картинка {filename} загружена на Диск.")
                     json_info.append({
                         "filename": filename,
                         "text": text,
@@ -65,11 +65,11 @@ def main():
                     })
                     uploaded += 1
                 else:
-                    print(f"Ошибка загрузки картинки на Диск: {upload_res.status_code}")
+                    print(f" Ошибка загрузки картинки на Диск: {upload_res.status_code}")
             else:
-                print(f"Ошибка получения ссылки для загрузки: {url_res.status_code}")
+                print(f" Ошибка получения ссылки для загрузки: {url_res.status_code}")
         else:
-            print(f"Не удалось скачать картинку с cataas.com. Статус: {img_res.status_code}")
+            print(f" Не удалось скачать картинку с cataas.com. Статус: {img_res.status_code}")
 
         time.sleep(1.5)
 
@@ -77,7 +77,7 @@ def main():
     json_filename = f"{group_name}_info.json"
     with open(json_filename, "w", encoding="utf-8") as f:
         json.dump(json_info, f, ensure_ascii=False, indent=4)
-    print(f"\n Локальный JSON-файл '{json_filename}' сохранён.")
+    print(f"\n  Локальный JSON-файл '{json_filename}' сохранён.")
 
     
     upload_json_path = f"{folder_path}/{json_filename}"
@@ -89,15 +89,15 @@ def main():
         with open(json_filename, "rb") as f:
             upload_res = requests.put(upload_href, data=f)
         if upload_res.status_code == 201:
-            print(f"JSON-файл успешно загружен на Яндекс.Диск!")
+            print(f" JSON-файл успешно загружен на Яндекс.Диск!")
         else:
-            print(f"Ошибка загрузки JSON на Диск: {upload_res.status_code}")
+            print(f" Ошибка загрузки JSON на Диск: {upload_res.status_code}")
     else:
-        print(f"Ошибка получения ссылки для загрузки JSON.")
+        print(f" Ошибка получения ссылки для загрузки JSON.")
 
     
     print(f"\n Готово! Загружено картинок: {uploaded} из {num_pics}.")
-    print("Проверьте папку с названием вашей группы на Яндекс.Диске.")
+    print(" Проверьте папку с названием вашей группы на Яндекс.Диске.")
 
 
 if __name__ == "__main__":
