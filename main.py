@@ -34,7 +34,7 @@ class YandexDiskClient:
     def __init__(self, token: str):
         self.session = requests.Session()
         self.session.headers.update({
-            "Authorization": f"OAuth {token}",   # именно OAuth, не Bearer
+            "Authorization": f"OAuth {token}",   # именно OAuth
             "Accept": "application/json",
         })
 
