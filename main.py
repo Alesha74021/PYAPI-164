@@ -6,8 +6,8 @@ from getpass import getpass
 
 import requests
 
-GROUP_NAME = "PY-123"          # <-- ВПИШИТЕ название своей группы в Нетологии
-IMAGES_COUNT = 1               # сколько картинок загрузить
+GROUP_NAME = "PY-164"          # <-- ВПИШИТЕ название своей группы в Нетологии
+IMAGES_COUNT = 3               # сколько картинок загрузить
 JSON_NAME = "upload_info.json"
 CATAAS_URL = "https://cataas.com/cat/says/{text}"
 YA_BASE_URL = "https://cloud-api.yandex.net/v1/disk"
@@ -117,7 +117,7 @@ def main():
         json.dump(payload, f, ensure_ascii=False, indent=2)
     print(f"Информация сохранена в {JSON_NAME}")
 
-    with open(JSON_NAME, "rb") as f:        # бонус: сам JSON тоже на Диске
+    with open(JSON_NAME, "rb") as f:        
         disk.upload_bytes(f"{folder}/{JSON_NAME}", f.read())
     print("JSON также загружен на Яндекс.Диск.")
 
